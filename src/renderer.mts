@@ -564,6 +564,7 @@ document.addEventListener('click', async (event) => {
       if (matchMedia('(max-width: 950px)').matches)
         document.querySelector<HTMLButtonElement>('.back')?.focus()
       lib = await api.visit(selected)
+      if (page === 'library') toolbar()
       break
     case 'back':
       back()
@@ -592,6 +593,7 @@ document.addEventListener('click', async (event) => {
       if (selected) {
         const r = selected
         lib = await api.visit(r)
+        if (page === 'library') toolbar()
         await api.open(r.url)
       }
       break

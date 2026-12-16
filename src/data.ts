@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite'
-import { modelList, parseRSS, repositories, rss, searchURL, topStories } from './feeds'
+import { modelList, parseRSS, repositories, rss, searchURL, topStories, PartialNews } from './feeds'
 import type { Article, Library, Model, Query, Repo, Results, Snapshot, Source } from './types'
 
 const minute = 60_000
@@ -194,7 +194,14 @@ export class DataService {
 
   async news(source: Source, force: boolean): Promise<Snapshot<Article[]>> {
     if (source === 'hn') {
-      return this.cached(source, 15, force, (signal) => topStories((url) => this.json(url, signal)))
+      try {
+        return await this.cached(source, 15, force, (signal) => topStories((url) => this.json(url, signal)))
+      } catch (error) {
+        if (error instanceof PartialNews) {
+          return { data: error.articles, time: Date.now(), warning: error.message + ' 可稍后刷新。' }
+        }
+        throw error
+      }
     }
     if (source !== 'ithome' && source !== 'solidot') throw Error('请选择有效的资讯来源。')
     return this.cached(source, 15, force, async (signal) =>

@@ -145,10 +145,26 @@ test('Hacker News 即使部分详情失败仍能打开讨论页', async (t) => {
     if (String(url).includes('/item/1.')) return Response.json({ title: '讨论', id: 1, time: 1700000000 })
     throw Error('offline')
   })
-  const { data } = await service.news('hn', false)
+  const { data, warning } = await service.news('hn', false)
+  assert.match(warning, /部分资讯/)
   assert.deepEqual(data, [
     { title: '讨论', url: 'https://news.ycombinator.com/item?id=1', time: 1700000000000, source: 'hn' },
   ])
+})
+
+test('资讯部分失败时保留完整快照', async (t) => {
+  let partial = false
+  const service = open(t, async (url) => {
+    if (url.includes('topstories')) return Response.json([1, 2])
+    if (partial && url.includes('/item/2.')) throw Error('offline')
+    return Response.json({ title: '新闻', time: 1700000000 })
+  })
+  const full = await service.news('hn', false)
+  partial = true
+  const fallback = await service.news('hn', true)
+  assert.equal(fallback.data.length, 2)
+  assert.equal(fallback.time, full.time)
+  assert.match(fallback.warning, /上次获取/)
 })
 
 test('模型每百万 Token 的美元单价区分免费、缺失和动态定价，排除非文本模型', async (t) => {

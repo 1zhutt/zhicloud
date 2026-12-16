@@ -161,6 +161,12 @@ export function parseRSS(source: Exclude<Source, 'hn'>, xml: string): Article[] 
   return articles
 }
 
+export class PartialNews extends Error {
+  constructor(readonly articles: Article[]) {
+    super('部分资讯获取失败。')
+  }
+}
+
 export async function topStories(get: (url: string) => Promise<unknown>): Promise<Article[]> {
   const top = await get(hackerNews + 'topstories.json')
   if (!Array.isArray(top)) throw Error(invalid)
@@ -187,5 +193,6 @@ export async function topStories(get: (url: string) => Promise<unknown>): Promis
     }
   }
   if (top.length && !stories.length) throw failure ?? Error(invalid)
+  if (failure) throw new PartialNews(distinct(stories))
   return distinct(stories)
 }
