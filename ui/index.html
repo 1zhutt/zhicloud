@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>知云</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand"><img width="38" height="38" alt="" src="../assets/icon.png" />知云</div>
+        <nav aria-label="工作区">
+          <button data-page="discover"><i data-icon="compass"></i>探索</button>
+          <button data-page="news"><i data-icon="paper"></i>资讯</button>
+          <button data-page="prices"><i data-icon="chart"></i>模型费用</button>
+          <button data-page="library"><i data-icon="bookmark"></i>收藏与历史</button>
+        </nav>
+        <button class="settings" data-page="settings" title="设置"><i data-icon="gear"></i>设置</button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <h1 id="title">开源探索</h1>
+          <span id="subtitle">发现值得关注的 GitHub 项目</span>
+        </div>
+        <form id="search">
+          <i data-icon="search"></i>
+          <input
+            aria-label="搜索公开仓库"
+            placeholder="搜索仓库、技术关键词或 topic:rag"
+            maxlength="256"
+            id="query"
+            autocomplete="off"
+          />
+          <button type="button" id="reset" title="清空搜索" hidden>×</button>
+          <button type="submit" class="primary">搜索</button>
+        </form>
+      </section>
+      <div id="tools"></div>
+      <div id="status" role="status"></div>
+      <div id="content"></div>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="confirm">
+      <h2>清空浏览历史？</h2>
+      <p>此操作无法撤销，已收藏的项目会保留。</p>
+      <form method="dialog">
+        <button value="cancel">取消</button><button value="ok" class="primary">清空历史</button>
+      </form>
+    </dialog>
+    <script type="module" src="../build/renderer.mjs"></script>
+  </body>
+</html>

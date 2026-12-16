@@ -1,0 +1,43 @@
+appId: cn.zhicloud.desktop
+productName: 知云
+directories:
+  output: release
+  # build/ 存放编译结果，不能作为仅供安装器使用的资源目录。
+  buildResources: packaging
+files:
+  - build/*.js
+  - build/*.mjs
+  - ui/**/*
+  - assets/icon.ico
+  - assets/icon.png
+  - package.json
+extraFiles:
+  - THIRD-PARTY-NOTICES.txt
+asar: true
+npmRebuild: false
+publish: null
+electronDist: node_modules/electron/dist
+electronLanguages: [zh-CN, en-US]
+beforePack: ./scripts/pack.cjs
+afterPack: ./scripts/pack.cjs
+toolsets:
+  nsis: "1.2.1"
+  winCodeSign: "1.1.0"
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: assets/icon.ico
+  requestedExecutionLevel: asInvoker
+  signExecutable: false
+nsis:
+  artifactName: ZhiCloud-Setup-${version}-${arch}.${ext}
+  oneClick: true
+  perMachine: false
+  allowElevation: false
+  packElevateHelper: false
+  deleteAppDataOnUninstall: false
+  differentialPackage: false
+  installerLanguages: [zh_CN]
+  language: "2052"
+  shortcutName: 知云

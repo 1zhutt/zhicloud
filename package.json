@@ -10,8 +10,10 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "npm run build && electron .",
-    "test": "npm run build && node --test test/*.test.cjs",
-    "dist": "npm run build && electron-builder --win nsis --x64"
+    "test": "npm run build && node --test --test-isolation=none test/*.test.cjs",
+    "dist": "npm run build && electron-builder --win nsis --x64",
+    "test:desktop": "npm run build && node test/desktop.cjs",
+    "test:live": "npm run build && node test/live.cjs"
   },
   "dependencies": {
     "fast-xml-parser": "^5.5.0"
@@ -20,7 +22,8 @@
     "@types/node": "^24.0.0",
     "electron": "44.9.3",
     "electron-builder": "^26.0.0",
-    "typescript": "5.9.3",
-    "playwright-core": "1.62.1"
+    "playwright-core": "1.62.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
   }
 }
