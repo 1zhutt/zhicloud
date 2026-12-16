@@ -1,0 +1,26 @@
+{
+  "name": "zhicloud",
+  "productName": "知云",
+  "version": "0.1.0",
+  "description": "知云 · 开源探索与模型费用比较",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "1zhutt",
+  "main": "build/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "npm run build && electron .",
+    "test": "npm run build && node --test test/*.test.cjs",
+    "dist": "npm run build && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "electron": "44.9.3",
+    "electron-builder": "^26.0.0",
+    "typescript": "5.9.3",
+    "playwright-core": "1.62.1"
+  }
+}
